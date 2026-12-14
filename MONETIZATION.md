@@ -1,27 +1,53 @@
 # Wobbleprism Universal Monetization Standard
 
-Owner-approved studio policy — 2026-12-02. Applies to current and future commercial Wobbleprism games using monetization. Private family games need not monetize.
+Owner-approved studio policy — 2026-12-02, updated 2026-12-14. Applies to current and future commercial Wobbleprism games using monetization. Private family games need not monetize.
+
+**Scope of the 2026-12-14 update:** automatic end-of-stage rewarded interstitials are authorized for **future eligible mobile games only**. Do not add them to Sort of Awesome or any game already in release, and do not interrupt an existing release for them. "Eligible" means a commercial mobile game where the ad is shown only to players confirmed as adults.
 
 ## Editions and prices (USD reference, per game)
 
-| Edition | One-time price | Ads | Optional reward claims | Daily freebies |
-|---|---:|---|---|---|
-| Free | $0 | Voluntary rewarded ads only | Standard reward after earned callback | Standard |
-| Ad-Free | $4.99 | None | Instant standard reward, no ad | Standard |
-| Ad-Free Deluxe | $9.99 | None | Instant 2x standard rewarded benefits | 2x standard |
-| Deluxe Upgrade | $5.00 | None | Upgrades existing Ad-Free owners to Deluxe | 2x standard |
+| Edition | One-time price | Ads | Stage completion (games with the automatic offer) | Optional reward claims | Daily benefits |
+|---|---:|---|---|---|---|
+| Free | $0 | Rewarded ads; automatic rewarded interstitial that can be declined | 1x, or 3x total after watching | Standard reward after earned callback | Standard |
+| Ad-Free | $4.99 | None | 3x automatically | Instant standard reward, no ad | Every ad-gated daily reward claimed instantly |
+| VIP | $9.99 | None | 6x automatically (2x the rewarded 3x) | Instant 2x standard rewarded benefits | 2x daily rewards |
+| VIP upgrade | $5.00 | None | Upgrades existing Ad-Free owners to VIP | 2x standard | 2x daily rewards |
 
-Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe_upgrade), not subscriptions. The upgrade is offered only to Ad-Free owners; prevent duplicate or overlapping purchases. Show localized store prices and do not sell unavailable products. Each entitlement applies to the individual game. No multiplier stacking.
+In a game without the automatic offer, the stage column does not apply. VIP is the name for the $9.99 tier in future games (earlier called Ad-Free Deluxe; Sort of Awesome keeps its current names and product IDs).
+
+Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe_upgrade), not subscriptions. The upgrade is offered only to Ad-Free owners; prevent duplicate or overlapping purchases. Show localized store prices and do not sell unavailable products. Each entitlement applies to the individual game. No multiplier stacking beyond the values in the table. Each game defines its daily benefits before release, and both paid tiers must be worth having every day.
 
 ## Advertising and rewards
 
-- Never show forced ads, banners, automatic interstitials or app-opening ads. Ads are opt-in, with clear rewards and an ad-free alternative.
-- Offer voluntary stage-clear coin bonuses, retry bonuses (ordinary retries remain free), hints, extra space, daily bonuses and genre-appropriate boosts where applicable.
+- Never show banners, app-opening ads, non-rewarded interstitials or any ad that cannot be declined. The only automatic format allowed is the end-of-stage rewarded interstitial described below, in eligible future games.
+- Keep optional in-game rewarded ads: retry bonuses (ordinary retries remain free), hints, extra space, daily bonuses and genre-appropriate boosts. These start only when the player asks.
 - All core gameplay and progression must remain achievable without ads or purchases. Do not create artificial frustration to drive ads.
-- Ad-Free replaces ad buttons with instant claims and disables ad initialization, requests and display. Deluxe doubles the normal rewarded benefit and all in-game daily freebies, subject to safe game-specific implementation.
+- Ad-Free and VIP replace ad buttons with instant claims and disable ad initialization, requests and display.
 - Keep cooldowns, claim limits, reward amounts and product IDs configurable. Grant each reward once; preserve state through interruptions, failed ads and offline play.
 - Where a benefit is structurally indivisible (e.g. a single bonus slot), document the exception and obtain owner approval before changing gameplay or promising a doubled benefit in the store. Sort of Awesome currently grants one instant bonus slot in both paid tiers; a second slot is not approved or implemented.
-- Use AdMob earned-reward callbacks for Free. Respect applicable consent, audience and privacy requirements. Child-directed games require separate review.
+- Grant ad rewards only from AdMob's earned-reward callback.
+
+## Automatic end-of-stage rewarded interstitial (future eligible games)
+
+**Reward.** Watching pays **three times** the normal stage completion reward in total: the normal reward is always granted first, and the callback adds two more. It replaces any optional "double coins" button on the same completion screen.
+
+**Opt-out screen (required before every one).**
+- Says an ad is about to play and exactly what it pays.
+- Has a clearly visible "No thanks" button, as easy to see and tap as continuing, with at least 5 seconds to use it before anything starts.
+- Declining, closing early, a failed load or being offline keeps the normal reward and moves on. No penalty, no nagging, no second prompt.
+
+**Timing.** Only at natural transitions: after the stage is complete and its result and normal reward are shown, before the next stage. Never during play, at launch, on exit, on a failed stage, in the tutorial or between a tap and its expected result. Pause game audio and timers while it shows.
+
+**Frequency (configurable per game, changeable without touching game logic).** Stages between offers, minimum seconds between full-screen ads, a daily cap and a number of early stages with none. Starting defaults: none in the first 3 stages, at most one offer every 3 completed stages and every 3 minutes, at most 10 a day. An optional ad the player just watched counts toward the minimum time.
+
+**Ad units.** Use AdMob's rewarded interstitial format with its own ad unit IDs.
+
+## Child safety and privacy (every game)
+
+- A neutral age screen runs before any ad is requested. Children, teens and players of unknown age get no ads, including no automatic offer, and the game stays fully playable.
+- Keep child-directed and under-age tagging, a maximum content rating of G and no advertising ID, unless the owner approves a reviewed design for a specific game. Never loosen these for revenue or testing.
+- Collect consent through Google's User Messaging Platform where required, publish the AdMob privacy message and `app-ads.txt` before release, and keep the privacy policy and Play data safety answers accurate, including the automatic ad format.
+- Before release, check the current AdMob rewarded interstitial and Google Play ads and Families policies. Child-directed games require separate review.
 
 ## Owner test devices (required in every game, current and future)
 
@@ -41,11 +67,12 @@ Reference scripts: `tools/release/` in the Sort of Awesome repository.
 ## Billing and release
 
 - Use reusable rewards, ads and purchases modules. Verify purchase ownership, acknowledge completed purchases, handle pending/cancelled/refunded purchases, restore purchases, and preserve verified benefits offline. Strong server-side token verification is recommended; document client-only limitations.
+- For games with the automatic offer, also test: decline, early close, no fill, offline, frequency limits, the 3x total granted exactly once, and no offer for minors, unknown age or paid tiers.
 - Test free/paid tiers, reward limits, restoration, refunds, ad suppression, offline behavior and actual Play billing with authorized test accounts. Use official AdMob test ads; never click live ads to test.
 - Keep credentials, signing keys and private verification configuration out of Git.
 - No production activation, purchases or publication without explicit owner authorization. For Google Play, verify the business address before public release.
-- Do not add new gameplay systems simply to monetize. Feature freeze remains in effect for Sort of Awesome; only testing, fixes and approved release work.
+- Do not add new gameplay systems simply to monetize. Feature freeze remains in effect for Sort of Awesome; only testing, fixes and approved release work. It does not receive the automatic offer.
 
 ## Reference implementation
 
-[Sort of Awesome](https://github.com/g0t2bfree/Shelf-Shuffle) contains reusable modules in game/addons/wobble_rewards and game/addons/wobble_purchases, and game-specific configuration. Real-device ads and Play Billing remain release-test requirements.
+[Sort of Awesome](https://github.com/g0t2bfree/Shelf-Shuffle) contains reusable modules in game/addons/wobble_rewards and game/addons/wobble_purchases, and game-specific configuration. The modules do not yet support rewarded interstitials; add that in the first game that uses them. Real-device ads and Play Billing remain release-test requirements.
