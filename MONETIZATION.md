@@ -23,16 +23,18 @@ Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe
 - Where a benefit is structurally indivisible (e.g. a single bonus slot), document the exception and obtain owner approval before changing gameplay or promising a doubled benefit in the store. Sort of Awesome currently grants one instant bonus slot in both paid tiers; a second slot is not approved or implemented.
 - Use AdMob earned-reward callbacks for Free. Respect applicable consent, audience and privacy requirements. Child-directed games require separate review.
 
-## Owner test devices (required in every game)
+## Owner test devices (required in every game, current and future)
 
-The owner plays these games on their own phone. That must never put the AdMob account at risk, so every production release of every Wobbleprism game:
+The owner plays these games on their personal devices. That must never put the AdMob account at risk, so every production release of every Wobbleprism game:
 
-- Registers the owner's phone as an AdMob test device inside the release build. The phone gets test ads and every normal in-game reward; all other players get live ads.
+- Registers each of the owner's personal devices as an AdMob test device. Those devices get test ads and the same in-game rewards as live ads; all other players get live ads.
+- Allows more authorized devices to be added: without a new release where AdMob console registration works for that game, otherwise through the private settings file and the next release. Console registration relies on the advertising ID, so it is not expected to work in a game that blocks that ID.
+- Never loosens child-safety protections (age screen, child-directed tagging, content rating, advertising-ID removal) to make testing or registration easier.
 - Keeps AdMob's app-level test mode OFF, because it stops the release earning from everyone.
 - Reads the test-device ID from the Play-installed game itself. The ID differs between games and between signing keys, and changes after a factory reset or a new phone.
 - Stores the ID in a private, git-ignored settings file, never in the repository.
 - Has a release check that fails when no test device is registered or app-level test mode is recorded as on.
-- Is confirmed on the phone before the owner taps any ad: the logged ID matches the registered one, and the first ad shows the "Test Ad" label.
+- Is confirmed on each device, using the signed release, before the owner taps any ad: the logged ID matches the registered one, and the first ad shows the "Test Ad" label.
 
 Reference scripts: `tools/release/` in the Sort of Awesome repository.
 
