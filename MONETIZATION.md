@@ -23,6 +23,19 @@ Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe
 - Where a benefit is structurally indivisible (e.g. a single bonus slot), document the exception and obtain owner approval before changing gameplay or promising a doubled benefit in the store. Sort of Awesome currently grants one instant bonus slot in both paid tiers; a second slot is not approved or implemented.
 - Use AdMob earned-reward callbacks for Free. Respect applicable consent, audience and privacy requirements. Child-directed games require separate review.
 
+## Owner test devices (required in every game)
+
+The owner plays these games on their own phone. That must never put the AdMob account at risk, so every production release of every Wobbleprism game:
+
+- Registers the owner's phone as an AdMob test device inside the release build. The phone gets test ads and every normal in-game reward; all other players get live ads.
+- Keeps AdMob's app-level test mode OFF, because it stops the release earning from everyone.
+- Reads the test-device ID from the Play-installed game itself. The ID differs between games and between signing keys, and changes after a factory reset or a new phone.
+- Stores the ID in a private, git-ignored settings file, never in the repository.
+- Has a release check that fails when no test device is registered or app-level test mode is recorded as on.
+- Is confirmed on the phone before the owner taps any ad: the logged ID matches the registered one, and the first ad shows the "Test Ad" label.
+
+Reference scripts: `tools/release/` in the Sort of Awesome repository.
+
 ## Billing and release
 
 - Use reusable rewards, ads and purchases modules. Verify purchase ownership, acknowledge completed purchases, handle pending/cancelled/refunded purchases, restore purchases, and preserve verified benefits offline. Strong server-side token verification is recommended; document client-only limitations.
