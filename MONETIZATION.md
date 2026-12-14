@@ -42,6 +42,18 @@ Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe
 
 **Ad units.** Use AdMob's rewarded interstitial format with its own ad unit IDs.
 
+## Idle and tycoon games
+
+Owner-approved 2026-12-14. **Galactic Sippers: Idle Juice Tycoon is the first game to use this standard**, and ships with it in its initial release.
+
+- Ad-Free receives 3x and VIP 6x on **eligible milestone reward collections** only. Passive business income is never multiplied.
+- Milestones replace "stages": offline earnings collection, shipments, business achievements and planet unlocks.
+- Offline and shipment bonuses need a configurable daily limit (and a minimum absence for offline), or they become a multiplier on passive income.
+- One-time milestones are paid once ever, including after a prestige reset.
+- Simulate every edition before implementing: all must reach all content, watching players should keep pace with Ad-Free, and VIP must stay clearly ahead without ending progression quickly.
+
+Reference: Galactic Sippers `docs/MILESTONE_REWARDS_REQUIREMENTS.md`, `data/milestones.json` and `scripts/core/milestone_service.gd`.
+
 ## Child safety and privacy (every game)
 
 - A neutral age screen runs before any ad is requested. Children, teens and players of unknown age get no ads, including no automatic offer, and the game stays fully playable.
@@ -75,4 +87,4 @@ Reference scripts: `tools/release/` in the Sort of Awesome repository.
 
 ## Reference implementation
 
-[Sort of Awesome](https://github.com/g0t2bfree/Shelf-Shuffle) contains reusable modules in game/addons/wobble_rewards and game/addons/wobble_purchases, and game-specific configuration. The modules do not yet support rewarded interstitials; add that in the first game that uses them. Real-device ads and Play Billing remain release-test requirements.
+[Sort of Awesome](https://github.com/g0t2bfree/Shelf-Shuffle) contains reusable modules in game/addons/wobble_rewards and game/addons/wobble_purchases, and game-specific configuration. The shared modules do not yet support rewarded interstitials; Galactic Sippers has its own adapter in wobbleprism_ads. Real-device ads and Play Billing remain release-test requirements.
