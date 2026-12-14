@@ -20,7 +20,7 @@ Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe
 - All core gameplay and progression must remain achievable without ads or purchases. Do not create artificial frustration to drive ads.
 - Ad-Free replaces ad buttons with instant claims and disables ad initialization, requests and display. Deluxe doubles the normal rewarded benefit and all in-game daily freebies, subject to safe game-specific implementation.
 - Keep cooldowns, claim limits, reward amounts and product IDs configurable. Grant each reward once; preserve state through interruptions, failed ads and offline play.
-- Where a benefit is structurally indivisible (e.g. a single bonus slot), document the exception and obtain owner approval before changing gameplay or promising a doubled benefit in the store. Shelf Shuffle currently grants one instant bonus slot in both paid tiers; a second slot is not approved or implemented.
+- Where a benefit is structurally indivisible (e.g. a single bonus slot), document the exception and obtain owner approval before changing gameplay or promising a doubled benefit in the store. Sort of Awesome currently grants one instant bonus slot in both paid tiers; a second slot is not approved or implemented.
 - Use AdMob earned-reward callbacks for Free. Respect applicable consent, audience and privacy requirements. Child-directed games require separate review.
 
 ## Billing and release
@@ -29,8 +29,8 @@ Use non-consumable Google Play Billing products (ad_free, ad_free_deluxe, deluxe
 - Test free/paid tiers, reward limits, restoration, refunds, ad suppression, offline behavior and actual Play billing with authorized test accounts. Use official AdMob test ads; never click live ads to test.
 - Keep credentials, signing keys and private verification configuration out of Git.
 - No production activation, purchases or publication without explicit owner authorization. For Google Play, verify the business address before public release.
-- Do not add new gameplay systems simply to monetize. Feature freeze remains in effect for Shelf Shuffle; only testing, fixes and approved release work.
+- Do not add new gameplay systems simply to monetize. Feature freeze remains in effect for Sort of Awesome; only testing, fixes and approved release work.
 
 ## Reference implementation
 
-[Shelf Shuffle](https://github.com/g0t2bfree/Shelf-Shuffle) contains reusable modules in game/addons/wobble_rewards and game/addons/wobble_purchases, and game-specific configuration. Real-device ads and Play Billing remain release-test requirements.
+[Sort of Awesome](https://github.com/g0t2bfree/Shelf-Shuffle) contains reusable modules in game/addons/wobble_rewards and game/addons/wobble_purchases, and game-specific configuration. Real-device ads and Play Billing remain release-test requirements.
