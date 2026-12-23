@@ -1,0 +1,46 @@
+# LET ME SLEEP — APPROVED GAME DESIGN & CLAUDE CODE HANDOFF
+Wobbleprism | 2026-12-23 | Android-first | Godot 4 / GDScript | LANDSCAPE (horizontal)
+Status: OWNER APPROVED creative direction; implementation not yet verified.
+Coordinator: Claude Duet ("Junior") -> Claude Code ("Daddy"). Work only if laptop connection actually exists.
+
+## PRIORITY DESIGN CORRECTION
+The latest owner direction OVERRIDES the earlier whole-house dollhouse proposal: ONE ROOM VISIBLE AT A TIME, simple fixed side-view 2.5D composition, compact low-asset cozy pastel environment, Snoozle prominent on screen. Landscape remains mandatory. The first scene is a living room with a couch. Offscreen doorbells, barking, crying etc. are conveyed by sound, animated sound lines and decision popups. Snoozle can waddle a few steps within the current room; change scenes only when a task needs another room. Optional zoom/pan can be explored later; DO NOT build a giant visible dollhouse or open world.
+
+## CORE PITCH
+Snoozle is an adorable exhausted creature who wants nothing more than to sleep. The player decides whether to wake him to fulfill responsibilities or tap SNOOZE ("Five more minutes..."). Life continues offscreen. Some delays are harmless; others have hidden, fair, learnable consequences. No visible countdown for porch piracy. The aim is uninterrupted sleep without letting life fall apart. Tone: hilarious, cozy, adorable, relatable.
+
+## LOCKED CHARACTER
+Name SNOOZLE. Approved reference image from owner's ChatGPT: tiny faceless smooth lavender-purple round humanoid, oversized muted teal pajamas with cream clouds/stars, matching floppy teal nightcap, cream bear slippers, fuzzy lavender blanket. No eyes, nose, mouth. Express emotion through movement, posture, blanket hiding, thumbs-down, exhausted waddles. Do not redesign or pretend a generated substitute is approved; request original image before final art. Placeholders allowed for prototype and must be labeled.
+
+## CORE LOOP
+Snoozle automatically attempts to sleep on couch/bed. An event interrupts (doorbell, bathroom, thirst, hunger, dogs, chores, later family). Show sound effect/visual alert + popup: e.g. "Package delivered! Get up and check the door / SNOOZE — Five more minutes." Get up: walk briefly, perform automatic timed task, cute smoke-cloud POOF, update needs, seek sleep again. Snooze: continue resting, hidden event state advances; package might be stolen by porch pirate. Snoozing can sometimes be the correct choice. No chore minigames, no joystick movement, no arbitrary player tapping to complete chores.
+Provisional durations: door 3s; pet feeding 5s; diaper 7s; dishes 10s; shower 12s; cook 15s; laundry 20s; walk dog 30s; house cleaning 30s. Data-driven adjustable task definitions with energy cost, room, effects, conditions and consequences.
+
+## NEEDS AND PERSONALITY
+Meters: sleep, energy (separate from sleep), hunger, thirst, bladder, hygiene, mood, fun, relaxation; later household cleanliness/supplies and other members' needs. Caffeine may restore energy but not sleep deprivation. Exhaustion changes movement, mood and efficiency. Sleepy Shenanigans: blanket hiding, thumbs-down, falling asleep standing, sleeping on kitchen floor, grumpy gestures, avoiding chores, GO AWAY sign. Traits develop from decisions (heavy sleeper, grumpy morning, neat freak, professional napper, caffeine lover, etc.). Make reactions funny but not so frequent they remove control. NPC coworkers and partners eventually react and remember behavior.
+
+## LIFE PROGRESSION
+Stages/chapters: (1) Snoozle alone; (2) first puppy; (3) second pet; (4) partner moves in, choose which adult gets up; (5) choose one baby/twins/triplets; (6) growing children; (7) elderly relative/Grandma moves in. All have distinct needs; family choices flexible, not mandatory just to progress. Jobs, coworkers, relationships, and family are LATER milestones. Provisional 5 real minutes per in-game day, 3 days/stage, subject to playtesting.
+
+## REPLAY HOOKS
+Perfect Sleep Challenge: stage Sleep Report Card scores total/uninterrupted sleep, tasks done/missed, incidents, wellbeing, mood, caffeine, earnings. Replays permit better results and new outcomes. Dream World unlocked through uninterrupted sleep: floating clouds, marshmallows, cocoa oceans, collectible dream decor/cosmetics/achievements and occasional rare Prisms; interruptions end dreams. Rare escalating comedy chains and eventual optional player-shareable short replay clips. Dream World and recording are later milestones.
+
+## ECONOMY & MONETIZATION
+Coins: earned through tasks, stages, jobs; buy groceries, supplies, consumables. Prism Gems: Wobbleprism-branded premium currency for permanent upgrades, furniture, convenience and cosmetics. Premium packs and scarce achievements; selected upgrades can alternatively be earned via substantial optional rewarded-ad counts, with persistent verified progress. Shared BRAND, not an authorized cross-game shared wallet.
+Provisional upgrades: DreamCloud Bed 150 Prisms / 15 rewarded ads (sleep faster); Wake-Up Wonder Coffee Maker 100 / 10 ads (energy recovery); Dust Bunny Destroyer robot vacuum 250 / 25 ads (cleaning); Automatic Pet Feeder 200 / 20 ads. All values provisional.
+This title is an exception to studio no-forced-ads norm: interstitials at natural stage breaks only, frequency-capped, never mid-task/decision. Optional rewarded ads for energy, upgrades, boosts, and 3x stage reward; players ALWAYS can skip and claim normal earned reward. ONE paid Remove Forced Ads entitlement (price TBD; restore purchases); rewarded ads still optional. Temporary unlimited-energy boosts may waive task energy costs but never remove sleep, hunger, bladder or consequences. Mock ads/IAP until owner approves real integration; comply with Google Play and ad network rules; free gameplay remains viable.
+
+## VISUAL / TECHNICAL
+Landscape Android-first, Godot 4 GDScript, lightweight toy-like 3D/2.5D, pastel lavender/teal/mint/cream/peach, minimal furniture, soft lighting, readable touch UI, one-room camera, offscreen sound alerts. Modular state machine, TaskManager, NeedsManager, EventManager, StageManager, SaveManager, Economy/UpgradeManager, audio and UI. Offline core. Save persistent decisions, rewards and progress. No final family models without approval.
+
+## BUILD NOW — FIRST PLAYABLE
+First scene: living room, couch, Snoozle placeholder if reference unavailable, short walking, sleeping/waking, sleep and energy meters, offscreen doorbell alert, popup GET UP or SNOOZE, potential hidden porch theft, automatic poof action, return to couch, save/load, basic stage completion. Next add kitchen and dishes (10s), shower (12s) and additional events. Validate the whole loop BEFORE pets, full house, Dream World or real ad integration. The earlier multi-room-first vertical-slice requirement is superseded by this single-room-first prototype.
+
+## JUNIOR -> DADDY EXECUTION RULES
+1. Verify actual laptop access, Godot version, safe Wobbleprism directory and GitHub connection; report if unavailable.
+2. GitHub: desired private repo g0t2bfree/Let-Me-Sleep; if missing and repo creation unavailable, ask owner; current approved design bridge lives in g0t2bfree/wobbleprism/docs/LET_ME_SLEEP_GAME_DESIGN.md. Do NOT confuse this design bridge with an actual game repo or working build.
+3. Create a separate local project without overwriting unrelated games. NEVER delete/uninstall/move/overwrite Godot or its export templates. Never delete other projects.
+4. Implement and test actual playable prototype, commit tested milestones if permitted; report exact files changed, tests and blockers, no invented progress.
+5. Owner approval required before major changes to character, scope, monetization, publishing, purchases, significant installs, destructive actions or unrelated projects. Routine code decisions within approved prototype are authorized.
+
+THE FEELING: Snoozle finally naps, doorbell rings, player hits SNOOZE, something hilarious may happen. Snoozle just wants some sleep!
