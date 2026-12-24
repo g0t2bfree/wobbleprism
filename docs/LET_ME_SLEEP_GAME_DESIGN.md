@@ -67,3 +67,19 @@ ANSWERING MACHINE is owner-requested. Further proposed convenience upgrades: Do 
 ### IMPLEMENTATION PRIORITIES
 Build reusable data-driven interruption definitions with trigger conditions, sound/UI, two or more player choices, consequence state, snooze outcomes, optional cooldowns, and event queue. Prototype: (1) package/porch theft, (2) work alarm, (3) cell message, (4) landline ring, (5) birds at couch window, (6) door visitor. Add answering machine purchase and message storage after the basic event loop works. Other event types are backlog concepts, not permission to expand scope before a working prototype.
 Randomized event selection and overlapping events should remain paced and fair. No visible countdown for hidden consequences. Do not interrupt decisions with ads. All major new content requires owner approval before full-scale implementation.
+
+## UPDATE 2026-12-23 — FORCED AD REWARDS (OWNER-APPROVED, FINAL)
+
+Replaces any earlier forced-ad reward instruction. Every forced interstitial that completes successfully pays 250 COINS + ONE RANDOM BONUS: either 1 Prism Gem or 1 of 3 pieces of a random rare item, never both. Probabilities stay configurable.
+
+- Rare items need 3 pieces each, tracked separately and never reset by a new day. The third piece grants the item permanently, with a celebration, and removes it from the pool. No pieces for items already owned. When every rare item is owned, the bonus is always the Prism Gem.
+- Pay only after successful completion, once per ad. A failed ad never claims a reward was given.
+- Forced interstitials stay limited to day transitions, with frequency caps. Optional rewarded ads may grant whole furniture items, rare store unlocks, generous boosts or 3x normal coins; skipping one still pays the normal reward.
+- All currencies, ownership and piece progress persist across saves. No live ad SDK or real purchases without separate owner approval.
+
+## UPDATE 2026-12-23 — OTHER OWNER REQUESTS
+
+- The "At work..." clock is one of the owner's six clocks (Sleepy Star).
+- If Snoozle is too tired in the shower or bath he falls asleep and the water floods the floor. The player decides whether to sleep now or clean the floor first.
+- Phone upgrades in order: wall phone, answering machine, pager, basic flip phone. The flip phone replaces the wall phone and answering machine.
+- Add a BOREDOM meter alongside energy, rest, hunger, thirst and bathroom, with a way to satisfy it, maybe a TV. Falling asleep with the TV on may cause nightmares that wake him.
