@@ -44,3 +44,26 @@ First scene: living room, couch, Snoozle placeholder if reference unavailable, s
 5. Owner approval required before major changes to character, scope, monetization, publishing, purchases, significant installs, destructive actions or unrelated projects. Routine code decisions within approved prototype are authorized.
 
 THE FEELING: Snoozle finally naps, doorbell rings, player hits SNOOZE, something hilarious may happen. Snoozle just wants some sleep!
+
+## UPDATE 2026-12-23 — INTERRUPTIONS, PHONES, WORK ALARM, WINDOW WILDLIFE
+OWNER-REQUESTED additions; treat as current design direction. Keep single-room landscape presentation. Events outside the room are conveyed through sound, UI and short animations, not costly new environments.
+
+### OWNER-REQUESTED INTERRUPTION SOURCES
+- WORK ALARM CLOCK: alarm announces upcoming work shift; player can get Snoozle up or hit snooze. Repeated delay risks lateness, missed shift, warnings and lost earnings. WHETHER JOB LOSS/FIRING IS POSSIBLE IS NOT YET DECIDED; ask owner, do not implement firing by assumption.
+- CELL PHONE: frequent incoming messages, group-chat bursts, work texts, spam, delivery notifications, accidental video calls. Decisions: check now, silence, ignore, etc. Some are urgent, some trivial.
+- WALL-MOUNTED HOUSE LANDLINE: rings at unpredictable intervals; wrong numbers, telemarketers, surveys, important calls. Purchase an ANSWERING MACHINE with coins or a balanced price TBD to catch and store messages. Messages should be inspectable later. Do not assume all missed calls are harmless.
+- DOOR-TO-DOOR VISITORS: salespeople, cookie sellers, fundraisers and unexpected callers; decide to answer or continue sleeping. Funny lengthy sales pitches or demos are possible.
+- LARGE WINDOW DIRECTLY BEHIND COUCH: birds chirp on sill, tap glass, peck at reflections, or a woodpecker hammers; birds may stop when Snoozle gets up and resume once he lies down. This is a key visual placement for the living-room prototype.
+
+### ADDITIONAL COMEDY EVENT IDEAS — PROPOSED, NOT ALL REQUIRED IN FIRST BUILD
+Squirrels squabbling; curious cat at window; garbage truck crashing; ice-cream truck melody; lawn mower that stops when Snoozle wakes; neighbor dog barking at nothing; cat knocking items over; microwave repeatedly beeping; low-battery smoke detector chirping; neighbor arguing; car bass shaking furniture; thunderstorm; wrong-address package; locked-out neighbor; flickering lamp; television blaring because Snoozle sleeps on remote; mosquito that stops buzzing when pursued; sunshine through window; sprinklers tapping window. Mix harmless nuisances, useful warnings and genuine responsibilities.
+
+### FALSE ALARMS & CHAIN REACTIONS
+Some choices to get up reveal nothing important: spam call, branch hitting window, barking at a leaf, doorbell prank. Some snooze choices should be correct. Multiple interruptions may stack in a coherent sequence: work alarm -> bird at window -> landline -> text storm -> cookie seller. Allow Snoozle's body language to become progressively funnier: blanket over head, folded arms, tiny thumbs-down, dramatic collapse. Never make every event a punishment or remove player agency.
+
+### UPGRADE IDEAS
+ANSWERING MACHINE is owner-requested. Further proposed convenience upgrades: Do Not Disturb for mobile, blackout curtains, white-noise machine, quieter alarm, doorbell silencer, smart-home assistant. Upgrades should reduce noise or manage missed information, not eliminate strategy. Exact prices, entitlements and unlock routes require balancing/owner approval.
+
+### IMPLEMENTATION PRIORITIES
+Build reusable data-driven interruption definitions with trigger conditions, sound/UI, two or more player choices, consequence state, snooze outcomes, optional cooldowns, and event queue. Prototype: (1) package/porch theft, (2) work alarm, (3) cell message, (4) landline ring, (5) birds at couch window, (6) door visitor. Add answering machine purchase and message storage after the basic event loop works. Other event types are backlog concepts, not permission to expand scope before a working prototype.
+Randomized event selection and overlapping events should remain paced and fair. No visible countdown for hidden consequences. Do not interrupt decisions with ads. All major new content requires owner approval before full-scale implementation.
